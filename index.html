@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOXA AI — Next-Gen Neural Voice Studio</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: #050507; color: #ffffff; overflow-x: hidden; }
+        
+        /* टॉप ग्लो इफेक्ट */
+        .glow-bg { position: fixed; top: -150px; left: 50%; transform: translateX(-50%); width: 800px; height: 400px; background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, rgba(0,0,0,0) 70%); pointer-events: none; z-index: 0; }
+        
+        /* नेविगेशन बार */
+        nav { position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; border-bottom: 1px solid rgba(255,255,255,0.08); background: rgba(5,5,7,0.8); backdrop-filter: blur(12px); }
+        .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
+        .brand span { background: #ffffff; color: #000000; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 800; }
+        .nav-right { display: flex; align-items: center; gap: 14px; }
+        .pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 99px; font-size: 12px; color: #a1a1aa; font-weight: 500; }
+        
+        .main-wrapper { position: relative; z-index: 5; max-width: 1040px; margin: 0 auto; padding: 24px 16px; }
+        
+        /* हीरो सेक्शन */
+        .hero { text-align: center; margin: 28px 0 32px; }
+        .hero-tag { display: inline-block; font-size: 12px; font-weight: 600; color: #818cf8; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.25); padding: 5px 14px; border-radius: 99px; margin-bottom: 14px; letter-spacing: 0.5px; }
+        .hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.15; margin-bottom: 12px; background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #71717a; font-size: 16px; max-width: 600px; margin: 0 auto; }
+
+        /* विज्ञापन स्लॉट (क्लीन और प्रोफेशनल) */
+        .ad-container { margin: 20px auto; text-align: center; min-height: 60px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; color: #52525b; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* मेन स्टूडियो कंटेनर */
+        .studio-frame { background: #09090b; border: 1px solid #27272a; border-radius: 20px; box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9); overflow: hidden; }
+        .frame-topbar { background: #121215; padding: 14px 20px; border-bottom: 1px solid #27272a; display: flex; justify-content: space-between; align-items: center; }
+        .dots { display: flex; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: #27272a; }
+        .dot.green { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+        .engine-label { font-size: 12px; color: #a1a1aa; font-weight: 500; }
+        
+        iframe { width: 100%; height: 530px; border: none; background: #09090b; display: block; }
+
+        /* फीचर्स ग्रिड */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 36px; }
+        .card { background: #09090b; border: 1px solid #1f1f23; padding: 22px; border-radius: 16px; transition: border 0.2s; }
+        .card:hover { border-color: #3f3f46; }
+        .card h3 { font-size: 15px; font-weight: 600; color: #f4f4f5; margin-bottom: 6px; }
+        .card p { font-size: 13px; color: #71717a; line-height: 1.5; }
+
+        footer { text-align: center; padding: 32px 16px; color: #52525b; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 48px; }
+    </style>
+</head>
+<body>
+
+<div class="glow-bg"></div>
+
+<nav>
+    <div class="brand">VOXA <span>STUDIO</span></div>
+    <div class="nav-right">
+        <div class="pill">● Neural Engine v2.4</div>
+        <div class="pill">Unlimited Free</div>
+    </div>
+</nav>
+
+<div class="main-wrapper">
+    
+    <!-- TOP AD SLOT -->
+    <div class="ad-container" id="ad-top">
+        <!-- Paste Adsterra / Monetag Top Banner Code Here -->
+        Sponsored Banner Slot
+    </div>
+
+    <div class="hero">
+        <div class="hero-tag">ULTRA-REALISTIC AI VOICE SYNTHESIS</div>
+        <h1>Lifelike AI Voices for Creators.</h1>
+        <p>Generate studio-mastered voiceovers in Hindi, Gujarati, and English with zero character limits.</p>
+    </div>
+
+    <!-- ELEVENLABS STYLE WORKSPACE -->
+    <div class="studio-frame">
+        <div class="frame-topbar">
+            <div class="dots">
+                <div class="dot green"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <div class="engine-label">VOXA NEURAL WORKSPACE • 192KBPS STUDIO AUDIO</div>
+            <div style="width: 40px;"></div>
+        </div>
+        <iframe src="https://onrender.com" title="Voxa Neural Workspace"></iframe>
+    </div>
+
+    <!-- BOTTOM AD SLOT -->
+    <div class="ad-container" id="ad-bottom">
+        <!-- Paste Adsterra / Monetag Bottom Banner Code Here -->
+        Sponsored Banner Slot
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>14 Pro Voice Models</h3>
+            <p>Curated neural voices engineered for storytelling, podcasts, news, and viral short-form content.</p>
+        </div>
+        <div class="card">
+            <h3>Studio Bass Mastering</h3>
+            <p>Built-in dynamic normalization and low-end vocal enhancement for crisp, broadcast-ready output.</p>
+        </div>
+        <div class="card">
+            <h3>No Credits. No Sign-up.</h3>
+            <p>Instant text-to-speech synthesis with unlimited MP3 downloads for YouTube and Instagram creators.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 VOXA AI INC. • NEURAL AUDIO SYSTEMS
+</footer>
+
+</body>
+</html>
